@@ -5,6 +5,11 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('ECD Survey')
     .addItem(
+      'Assign CHW',
+      'showAssignmentDialog'
+    )
+    .addSeparator()
+    .addItem(
       'Refresh Consolidated',
       'refreshConsolidatedSheet'
     )
@@ -14,6 +19,18 @@ function onOpen() {
       'exportConsolidatedExcel'
     )
     .addToUi();
+}
+
+function showAssignmentDialog() {
+  const html = HtmlService
+    .createHtmlOutputFromFile('AssignmentDialog')
+    .setWidth(620)
+    .setHeight(650);
+
+  SpreadsheetApp.getUi().showModalDialog(
+    html,
+    'CHW Assignment'
+  );
 }
 
 function exportConsolidatedExcel() {

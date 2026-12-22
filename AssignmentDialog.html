@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_blank">
+  <meta charset="UTF-8">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #202124;
+      background: #ffffff;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #202124;
+      background: #ffffff;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 1px #1a73e8;
+    }
+
+    textarea {
+      min-height: 75px;
+      resize: vertical;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 16px;
+    }
+
+    .hint {
+      margin: 0 0 16px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #5f6368;
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 1px solid #e8eaed;
+      margin: 8px 0 20px;
+    }
+
+    button {
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary-button {
+      background: #1a73e8;
+      color: #ffffff;
+    }
+
+    .primary-button:hover {
+      background: #1765cc;
+    }
+
+    .secondary-button {
+      background: #f1f3f4;
+      color: #202124;
+    }
+
+    button:disabled {
+      background: #e8eaed;
+      color: #80868b;
+      cursor: not-allowed;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .status {
+      margin: 16px 0 0;
+      padding: 12px;
+      border-radius: 6px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .status:empty {
+      display: none;
+    }
+
+    .processing {
+      background: #e8f0fe;
+      color: #174ea6;
+    }
+
+    .error {
+      background: #fce8e6;
+      color: #a50e0e;
+    }
+
+    .success {
+      background: #e6f4ea;
+      color: #137333;
+    }
+
+    .result-details {
+      margin: 20px 0;
+      padding: 16px;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+    }
+
+    .detail {
+      margin-bottom: 12px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .detail:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-label {
+      display: block;
+      color: #5f6368;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .link-row input {
+      flex: 1;
+      min-width: 0;
+      background: #f8f9fa;
+    }
+
+    .open-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #1a73e8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .open-link:hover {
+      text-decoration: underline;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section id="assignmentSection">
+
+    <h2>Assign CHW</h2>
+
+    <form id="assignmentForm">
+
+      <div class="field">
+        <label for="name">CHW Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          placeholder="Enter full name"
+          required
+        >
+      </div>
+
+      <div class="grid">
+
+        <div class="field">
+          <label for="email">Gmail Address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="chw@gmail.com"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile Number</label>
+          <input
+            id="mobile"
+            name="mobile"
+            type="tel"
+            placeholder="01XXXXXXXXX"
+            required
+          >
+        </div>
+
+      </div>
+
+      <hr class="section-divider">
+
+      <p class="hint">
+        Enter each Upazila, Union, Ward or Group on a separate line.
+      </p>
+
+      <div class="grid">
+
+        <div class="field">
+          <label for="upazilas">Upazila</label>
+          <textarea
+            id="upazilas"
+            name="upazilas"
+            placeholder="Kutubdia"
+            required
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="unions">Union / Camp</label>
+          <textarea
+            id="unions"
+            name="unions"
+            placeholder="Union A&#10;Union B"
+            required
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="wards">Ward Numbers</label>
+          <textarea
+            id="wards"
+            name="wards"
+            placeholder="1&#10;2&#10;3"
+            required
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="groups">Report Groups</label>
+          <textarea
+            id="groups"
+            name="groups"
+            placeholder="Group 1.1&#10;Group 1.2"
+            required
+          ></textarea>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button
+          type="button"
+          class="secondary-button"
+          onclick="google.script.host.close()"
+        >
+          Cancel
+        </button>
+
+        <button
+          id="submitButton"
+          type="submit"
+          class="primary-button"
+        >
+          Create Assignment
+        </button>
+      </div>
+
+      <div
+        id="assignmentStatus"
+        class="status"
+        role="status"
+      ></div>
+
+    </form>
+  </section>
+
+  <section id="resultSection" hidden>
+
+    <h2>Assignment Created</h2>
+
+    <div class="status success">
+      The survey Form has been created, restricted to the
+      assigned Gmail account and published successfully.
+    </div>
+
+    <div class="result-details">
+
+      <div class="detail">
+        <span class="detail-label">CHW Name</span>
+        <strong id="resultName"></strong>
+      </div>
+
+      <div class="detail">
+        <span class="detail-label">Authorized Gmail</span>
+        <span id="resultEmail"></span>
+      </div>
+
+      <div class="detail">
+        <span class="detail-label">Response Worksheet</span>
+        <span id="resultSheet"></span>
+      </div>
+
+    </div>
+
+    <div class="field">
+      <label for="responderUrl">Survey Form Link</label>
+
+      <div class="link-row">
+
+        <input
+          id="responderUrl"
+          type="text"
+          readonly
+        >
+
+        <button
+          id="copyButton"
+          type="button"
+          class="primary-button"
+          onclick="copyResponderLink()"
+        >
+          Copy Link
+        </button>
+
+      </div>
+
+      <a
+        id="openFormLink"
+        class="open-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open Survey Form
+      </a>
+
+    </div>
+
+    <p class="hint">
+      Share this link with the assigned CHW.
+    </p>
+
+    <div id="copyStatus" class="status" role="status"></div>
+
+    <div class="actions">
+
+      <button
+        type="button"
+        class="secondary-button"
+        onclick="google.script.host.close()"
+      >
+        Close
+      </button>
+
+      <button
+        type="button"
+        class="primary-button"
+        onclick="createAnotherAssignment()"
+      >
+        Assign Another CHW
+      </button>
+
+    </div>
+
+  </section>
+
+  <script>
+
+    const assignmentForm =
+      document.getElementById('assignmentForm');
+
+    const submitButton =
+      document.getElementById('submitButton');
+
+    let submitting = false;
+
+    function readText(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function readList(id) {
+      return readText(id)
+        .split(/\r?\n/)
+        .map(value => value.trim())
+        .filter(Boolean);
+    }
+
+    function setStatus(id, message, type) {
+      const element = document.getElementById(id);
+
+      element.textContent = message;
+      element.className = 'status ' + type;
+    }
+
+    assignmentForm.addEventListener('submit', event => {
+      event.preventDefault();
+
+      if (submitting) {
+        return;
+      }
+
+      const config = {
+        name: readText('name'),
+        email: readText('email'),
+        mobile: readText('mobile'),
+        upazilas: readList('upazilas'),
+        unions: readList('unions'),
+        wards: readList('wards'),
+        groups: readList('groups')
+      };
+
+      submitting = true;
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Creating Assignment...';
+
+      setStatus(
+        'assignmentStatus',
+        'Creating Form and configuring responder access. Please wait.',
+        'processing'
+      );
+
+      google.script.run
+        .withSuccessHandler(handleAssignmentSuccess)
+        .withFailureHandler(handleAssignmentFailure)
+        .createSurveyForm(config);
+    });
+
+    function handleAssignmentSuccess(result) {
+      submitting = false;
+
+      document.getElementById('resultName')
+        .textContent = result.name;
+
+      document.getElementById('resultEmail')
+        .textContent = result.email;
+
+      document.getElementById('resultSheet')
+        .textContent = result.sheetName;
+
+      document.getElementById('responderUrl')
+        .value = result.responderUrl;
+
+      document.getElementById('openFormLink')
+        .href = result.responderUrl;
+
+      document.getElementById('assignmentSection')
+        .hidden = true;
+
+      document.getElementById('resultSection')
+        .hidden = false;
+    }
+
+    function handleAssignmentFailure(error) {
+      submitting = false;
+
+      submitButton.disabled = false;
+      submitButton.textContent = 'Create Assignment';
+
+      setStatus(
+        'assignmentStatus',
+        error.message || String(error),
+        'error'
+      );
+    }
+
+    async function copyResponderLink() {
+      const input = document.getElementById('responderUrl');
+
+      try {
+        await navigator.clipboard.writeText(input.value);
+
+        setStatus(
+          'copyStatus',
+          'Form link copied.',
+          'success'
+        );
+
+      } catch (error) {
+        input.focus();
+        input.select();
+
+        setStatus(
+          'copyStatus',
+          'The link is selected. Press Ctrl + C to copy it.',
+          'processing'
+        );
+      }
+    }
+
+    function createAnotherAssignment() {
+      assignmentForm.reset();
+
+      submitButton.disabled = false;
+      submitButton.textContent = 'Create Assignment';
+
+      document.getElementById('assignmentStatus')
+        .textContent = '';
+
+      document.getElementById('copyStatus')
+        .textContent = '';
+
+      document.getElementById('resultSection')
+        .hidden = true;
+
+      document.getElementById('assignmentSection')
+        .hidden = false;
+    }
+
+  </script>
+
+</body>
+</html>
